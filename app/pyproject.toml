@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "payments-api"
+version = "0.1.0"
+description = "Payments API — accepts payment requests and writes them transactionally with an outbox event"
+package-mode = true
+packages = [
+  { include = "src" },
+]
+
+[tool.poetry.dependencies]
+python = ">=3.12,<4.0"
+fastapi = "^0.115"
+uvicorn = { extras = ["standard"], version = "^0.32" }
+sqlalchemy = { extras = ["asyncio"], version = "^2.0" }
+asyncpg = "^0.29"
+alembic = "^1.13"
+pydantic = "^2.9"
+pydantic-settings = "^2.5"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "*"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "S", "BLE", "T20", "ARG", "ERA"]
+ignore = ["E501", "BLE001"]
+
+[tool.ruff.lint.per-file-ignores]
+"alembic/versions/*.py" = ["ERA001"]
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
